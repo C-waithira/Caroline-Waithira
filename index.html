@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Automotive Engineer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#f1eee8;
+  --card:#e4dfd7;
+  --text:#111111;
+  --muted:#6f6f6f;
+  --line:#cfc8be;
+  --accent:#1f1f1f;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.cursor{
+  position:fixed;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#111;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+}
+
+.cursor-follower{
+  position:fixed;
+  width:36px;
+  height:36px;
+  border:1px solid #111;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  opacity:.45;
+  transform:translate(-50%,-50%);
+  transition:
+    transform .15s ease,
+    left .1s linear,
+    top .1s linear;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+  width:5px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#b9b2a8;
+}
+
+/* =========================
+   NAV
+========================= */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:28px 56px;
+  backdrop-filter:blur(8px);
+}
+
+.logo{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.18em;
+}
+
+.nav-links{
+  display:flex;
+  gap:34px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  opacity:.7;
+  transition:.3s;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  opacity:1;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.nav-btn{
+  text-decoration:none;
+  color:var(--bg);
+  background:#111;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.08em;
+  transition:.3s;
+}
+
+.nav-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+  position:relative;
+  padding:140px 56px 80px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-grid{
+  width:100%;
+  max-width:1280px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:60px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-left{
+  position:relative;
+}
+
+.hero-mini{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
+}
+
+.hero-mini-line{
+  width:40px;
+  height:1px;
+  background:#111;
+}
+
+.hero-mini span{
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.hero-title{
+  font-size:clamp(62px,9vw,120px);
+  line-height:.9;
+  font-weight:500;
+  letter-spacing:-.06em;
+  margin-bottom:24px;
+}
+
+.hero-title .light{
+  color:#8d857b;
+  font-weight:400;
+}
+
+.hero-description{
+  max-width:560px;
+  font-size:16px;
+  line-height:1.9;
+  color:var(--muted);
+  margin-bottom:40px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.btn-primary{
+  text-decoration:none;
+  background:#111;
+  color:#f1eee8;
+  padding:16px 28px;
+  border-radius:999px;
+  font-size:13px;
+  letter-spacing:.08em;
+  transition:.3s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+}
+
+.btn-secondary{
+  text-decoration:none;
+  border:1px solid #111;
+  color:#111;
+  padding:16px 28px;
+  border-radius:999px;
+  font-size:13px;
+  letter-spacing:.08em;
+  transition:.3s;
+}
+
+.btn-secondary:hover{
+  background:#111;
+  color:#f1eee8;
+}
+
+.hero-right{
+  display:flex;
+  justify-content:center;
+  position:relative;
+}
+
+.hero-circle{
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  background:#d9d2c8;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.08),
+    inset 0 0 0 12px rgba(255,255,255,.18);
+}
+
+.hero-circle::before{
+  content:'';
+  position:absolute;
+  inset:18px;
+  border-radius:50%;
+  border:1px dashed rgba(0,0,0,.14);
+  z-index:2;
+}
+
+.hero-circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(100%) contrast(1.05);
+}
+
+.engine-ring{
+  position:absolute;
+  width:520px;
+  height:520px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.08);
+  animation:rotateSlow 20s linear infinite;
+}
+
+.engine-ring::before,
+.engine-ring::after{
+  content:'';
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#111;
+  border-radius:50%;
+}
+
+.engine-ring::before{
+  top:40px;
+  left:50%;
+}
+
+.engine-ring::after{
+  bottom:60px;
+  right:80px;
+}
+
+@keyframes rotateSlow{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* Background typography */
+
+.bg-outline{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.bg-outline h2{
+  font-size:18vw;
+  color:rgba(0,0,0,.035);
+  letter-spacing:-.06em;
+  white-space:nowrap;
+}
+
+/* Stats */
+
+.hero-stats{
+  display:flex;
+  gap:40px;
+  margin-top:70px;
+  flex-wrap:wrap;
+}
+
+.stat{
+  min-width:160px;
+}
+
+.stat h3{
+  font-size:42px;
+  font-weight:500;
+  letter-spacing:-.04em;
+}
+
+.stat p{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+  padding:120px 56px;
+}
+
+.container{
+  max-width:1240px;
+  margin:auto;
+}
+
+.section-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:30px;
+  margin-bottom:60px;
+}
+
+.section-tag{
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.section-title{
+  font-size:clamp(34px,5vw,68px);
+  line-height:1;
+  letter-spacing:-.05em;
+  font-weight:500;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about-card{
+  background:var(--card);
+  border-radius:28px;
+  padding:40px;
+}
+
+.about-card p{
+  font-size:16px;
+  line-height:1.9;
+  color:#555;
+  margin-bottom:22px;
+}
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+
+.skill{
+  border:1px solid var(--line);
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.04em;
+  transition:.3s;
+}
+
+.skill:hover{
+  background:#111;
+  color:#f1eee8;
+}
+
+.about-image{
+  border-radius:28px;
+  overflow:hidden;
+  height:620px;
+}
+
+.about-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(100%);
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+
+.project{
+  background:var(--card);
+  border-radius:28px;
+  padding:34px;
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.project:hover{
+  transform:translateY(-8px);
+}
+
+.project-number{
+  font-size:12px;
+  letter-spacing:.18em;
+  color:var(--muted);
+}
+
+.project h3{
+  font-size:34px;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:-.04em;
+  margin-bottom:16px;
+}
+
+.project p{
+  color:#666;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.project-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:28px;
+}
+
+.project-tags{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.project-arrow{
+  font-size:22px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services{
+  border-top:1px solid var(--line);
+}
+
+.service{
+  display:grid;
+  grid-template-columns:100px 1fr 260px;
+  gap:30px;
+  padding:34px 0;
+  border-bottom:1px solid var(--line);
+  align-items:center;
+  transition:.3s;
+}
+
+.service:hover{
+  padding-left:10px;
+}
+
+.service span{
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.12em;
+}
+
+.service h3{
+  font-size:32px;
+  font-weight:500;
+  letter-spacing:-.04em;
+}
+
+.service p{
+  color:#666;
+  line-height:1.7;
+  font-size:14px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+  text-align:center;
+  padding-bottom:160px;
+}
+
+.contact h2{
+  font-size:clamp(48px,9vw,120px);
+  line-height:.9;
+  letter-spacing:-.06em;
+  margin-bottom:36px;
+  font-weight:500;
+}
+
+.contact p{
+  max-width:720px;
+  margin:0 auto 40px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 56px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+footer p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-links{
+  display:flex;
+  gap:24px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:var(--muted);
+  transition:.3s;
+  font-size:13px;
+}
+
+.footer-links a:hover{
+  color:#111;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:980px){
+
+  body{
+    cursor:auto;
+  }
+
+  .cursor,
+  .cursor-follower{
+    display:none;
+  }
+
+  nav{
+    padding:24px;
+  }
+
+  .hero{
+    padding:130px 24px 80px;
+  }
+
+  section{
+    padding:90px 24px;
+  }
+
+  footer{
+    padding:28px 24px;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .projects{
+    grid-template-columns:1fr;
+  }
+
+  .hero-right{
+    order:-1;
+  }
+
+  .hero-circle{
+    width:280px;
+    height:280px;
+  }
+
+  .engine-ring{
+    width:360px;
+    height:360px;
+  }
+
+  .service{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .about-image{
+    height:420px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">A.O ENGINEERING</div>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Expertise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#contact" class="nav-btn">Let's Build ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="bg-outline">
+    <h2>ENGINEER</h2>
+  </div>
+
+  <div class="hero-grid">
+
+    <div class="hero-left">
+
+      <div class="hero-mini">
+        <div class="hero-mini-line"></div>
+        <span>Automotive Engineer • Vehicle Systems • Motorsport</span>
+      </div>
+
+      <h1 class="hero-title">
+        Designing the <span class="light">future</span><br/>
+        of mobility.
+      </h1>
+
+      <p class="hero-description">
+        Automotive engineer focused on intelligent vehicle systems,
+        performance engineering, and sustainable transportation.
+        I build machines and experiences where precision,
+        aerodynamics, and innovation meet.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#about" class="btn-secondary">About Me</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>08+</h3>
+          <p>Years in automotive engineering and vehicle development.</p>
+        </div>
+
+        <div class="stat">
+          <h3>24</h3>
+          <p>Prototype systems and performance builds completed.</p>
+        </div>
+
+        <div class="stat">
+          <h3>12</h3>
+          <p>Industry collaborations across EV and motorsport sectors.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="engine-ring"></div>
+
+      <div class="hero-circle">
+        <img
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1000&q=80&fit=crop"
+          alt="Engineer portrait"
+        />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-top">
+      <div>
+        <div class="section-tag">About</div>
+        <h2 class="section-title">
+          Engineering with<br/>
+          purpose & precision.
+        </h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <p>
+          My work combines mechanical engineering,
+          CAD-driven design, and real-world vehicle testing
+          to create systems that perform under pressure.
+        </p>
+
+        <p>
+          From EV drivetrain concepts to aerodynamic optimization
+          and telemetry analysis, I focus on engineering solutions
+          that push both efficiency and performance forward.
+        </p>
+
+        <div class="skills">
+          <div class="skill">Vehicle Dynamics</div>
+          <div class="skill">SolidWorks</div>
+          <div class="skill">CATIA</div>
+          <div class="skill">Aerodynamics</div>
+          <div class="skill">EV Systems</div>
+          <div class="skill">CFD Analysis</div>
+          <div class="skill">Motorsport</div>
+          <div class="skill">Powertrain Design</div>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?w=1200&q=80&fit=crop"
+          alt="Automotive engineering"
+        />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+
+    <div class="section-top">
+      <div>
+        <div class="section-tag">Selected Work</div>
+        <h2 class="section-title">
+          Engineering projects<br/>
+          & innovation.
+        </h2>
+      </div>
+    </div>
+
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-number">01</div>
+
+        <div>
+          <h3>Electric Concept Platform</h3>
+          <p>
+            Lightweight EV chassis focused on modular battery integration
+            and thermal efficiency optimization.
+          </p>
+        </div>
+
+        <div class="project-footer">
+          <div class="project-tags">EV • CAD • Simulation</div>
+          <div class="project-arrow">↗</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-number">02</div>
+
+        <div>
+          <h3>Aero Performance Kit</h3>
+          <p>
+            CFD-assisted aerodynamic package designed to improve
+            high-speed stability and airflow management.
+          </p>
+        </div>
+
+        <div class="project-footer">
+          <div class="project-tags">Aerodynamics • CFD</div>
+          <div class="project-arrow">↗</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-number">03</div>
+
+        <div>
+          <h3>Telemetry Dashboard</h3>
+          <p>
+            Real-time vehicle telemetry system for monitoring
+            performance metrics and predictive maintenance.
+          </p>
+        </div>
+
+        <div class="project-footer">
+          <div class="project-tags">IoT • Sensors • Data</div>
+          <div class="project-arrow">↗</div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-number">04</div>
+
+        <div>
+          <h3>Motorsport Suspension</h3>
+          <p>
+            Adjustable suspension geometry setup engineered
+            for track responsiveness and cornering precision.
+          </p>
+        </div>
+
+        <div class="project-footer">
+          <div class="project-tags">Suspension • Racing</div>
+          <div class="project-arrow">↗</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+
+    <div class="section-top">
+      <div>
+        <div class="section-tag">Expertise</div>
+        <h2 class="section-title">
+          What I engineer.
+        </h2>
+      </div>
+    </div>
+
+    <div class="services">
+
+      <div class="service">
+        <span>01</span>
+        <h3>Vehicle Design</h3>
+        <p>
+          End-to-end automotive concept development,
+          modeling, and engineering workflows.
+        </p>
+      </div>
+
+      <div class="service">
+        <span>02</span>
+        <h3>Performance Engineering</h3>
+        <p>
+          High-efficiency tuning, aerodynamic balancing,
+          and mechanical optimization.
+        </p>
+      </div>
+
+      <div class="service">
+        <span>03</span>
+        <h3>EV & Hybrid Systems</h3>
+        <p>
+          Battery architecture, energy systems,
+          and next-generation electric mobility solutions.
+        </p>
+      </div>
+
+      <div class="service">
+        <span>04</span>
+        <h3>Simulation & Testing</h3>
+        <p>
+          CAD simulations, stress testing,
+          telemetry analysis, and prototyping.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <div class="container">
+
+    <div class="section-tag" style="margin-bottom:20px;">
+      Contact
+    </div>
+
+    <h2>
+      Let's engineer<br/>
+      something exceptional.
+    </h2>
+
+    <p>
+      Open to collaborations, consulting,
+      automotive innovation projects,
+      and performance engineering opportunities.
+    </p>
+
+    <a href="mailto:hello@engineer.com" class="btn-primary">
+      Get In Touch ↗
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <p>© 2026 Automotive Engineering Portfolio</p>
+
+  <div class="footer-links">
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+    <a href="#">Behance</a>
+    <a href="#">Instagram</a>
+  </div>
+
+</footer>
+
+<script>
+
+/* =========================
+   CURSOR
+========================= */
+
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+
+let mouseX = 0;
+let mouseY = 0;
+
+let posX = 0;
+let posY = 0;
+
+document.addEventListener('mousemove',(e)=>{
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateFollower(){
+  posX += (mouseX - posX) * .12;
+  posY += (mouseY - posY) * .12;
+
+  follower.style.left = posX + 'px';
+  follower.style.top = posY + 'px';
+
+  requestAnimationFrame(animateFollower);
+}
+
+animateFollower();
+
+/* Hover effect */
+
+document.querySelectorAll('a,.project,.service').forEach(el=>{
+
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
+    follower.style.transform='translate(-50%,-50%) scale(1.5)';
+  });
+
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    follower.style.transform='translate(-50%,-50%) scale(1)';
+  });
+
+});
+
+/* =========================
+   PARALLAX HERO IMAGE
+========================= */
+
+window.addEventListener('scroll',()=>{
+
+  const circle = document.querySelector('.hero-circle');
+
+  const y = window.scrollY;
+
+  circle.style.transform = `translateY(${y * .05}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
